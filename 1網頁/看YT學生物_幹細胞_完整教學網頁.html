@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>看YT學生物：幹細胞 | 台北市麗山高中生物科林獻升老師製作</title>
+  <style>
+    :root {
+      --ink: #17212b;
+      --muted: #5b6773;
+      --line: #d7e0e8;
+      --paper: #fbfcfd;
+      --panel: #ffffff;
+      --blue: #1f6feb;
+      --teal: #00897b;
+      --plum: #7c3aed;
+      --coral: #d14b3f;
+      --gold: #b7791f;
+      --green: #2f855a;
+      --shadow: 0 18px 50px rgba(23, 33, 43, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", Arial, sans-serif;
+      line-height: 1.75;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 10px 5vw;
+      background: rgba(255, 255, 255, 0.93);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--teal);
+      white-space: nowrap;
+    }
+
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    .nav a {
+      padding: 6px 10px;
+      border-radius: 7px;
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .nav a:hover {
+      background: #eef8f7;
+      color: var(--teal);
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(320px, 0.98fr);
+      align-items: center;
+      gap: 38px;
+      padding: 54px 5vw 44px;
+      background:
+        linear-gradient(120deg, rgba(255,255,255,0.97), rgba(255,255,255,0.78)),
+        url("../幹細胞介紹資訊圖.png") center right / contain no-repeat;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 18px;
+      padding: 7px 12px;
+      border: 1px solid #b7dfd9;
+      border-radius: 999px;
+      background: #edfafa;
+      color: var(--teal);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 5vw, 72px);
+      line-height: 1.06;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 780px;
+      margin: 20px 0 0;
+      color: #33424f;
+      font-size: 18px;
+    }
+
+    .teacher-mark {
+      margin-top: 18px;
+      color: var(--coral);
+      font-weight: 800;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 15px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: white;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(23, 33, 43, 0.06);
+    }
+
+    .btn.primary {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: white;
+    }
+
+    .video-shell {
+      overflow: hidden;
+      border: 1px solid #1d2a35;
+      border-radius: 8px;
+      background: #0f1720;
+      box-shadow: var(--shadow);
+    }
+
+    .video-wrap {
+      aspect-ratio: 16 / 9;
+      background: #101820;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #101820;
+    }
+
+    .video-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 16px;
+      color: #dbe7ef;
+      font-size: 14px;
+    }
+
+    .video-caption a {
+      color: #bfe9e4;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .video-caption a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      width: min(1180px, 90vw);
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 54px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.2;
+    }
+
+    h3 {
+      margin: 22px 0 12px;
+      font-size: 21px;
+      line-height: 1.35;
+    }
+
+    .section-head p {
+      max-width: 640px;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      box-shadow: 0 10px 28px rgba(23, 33, 43, 0.06);
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .metric {
+      border-top: 5px solid var(--teal);
+    }
+
+    .metric:nth-child(2) {
+      border-top-color: var(--plum);
+    }
+
+    .metric:nth-child(3) {
+      border-top-color: var(--gold);
+    }
+
+    .tag {
+      display: inline-flex;
+      margin-bottom: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #eff4f8;
+      color: #33424f;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    table {
+      width: 100%;
+      overflow: hidden;
+      border-collapse: collapse;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    th,
+    td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #eef6f6;
+      color: #17433f;
+      font-weight: 800;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .media-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .media-panel img {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .concept {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .node {
+      min-height: 126px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .node strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--teal);
+      font-size: 18px;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    .step b {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--blue);
+      font-size: 18px;
+    }
+
+    .question {
+      border-left: 5px solid var(--blue);
+    }
+
+    .question:nth-child(2n) {
+      border-left-color: var(--teal);
+    }
+
+    .answer-space {
+      min-height: 72px;
+      margin-top: 10px;
+      border: 1px dashed #aab7c2;
+      border-radius: 8px;
+      background: #fbfcfd;
+    }
+
+    details {
+      margin-top: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 13px 16px;
+      background: #f5fbfb;
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    details > div {
+      padding: 16px;
+      color: #33424f;
+    }
+
+    .bar-chart {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .bar {
+      display: grid;
+      grid-template-columns: 86px 1fr 46px;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .track {
+      height: 20px;
+      border-radius: 999px;
+      background: #e7edf2;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--teal), var(--plum));
+    }
+
+    .resource-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .resource {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 13px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      text-decoration: none;
+    }
+
+    .resource:hover {
+      border-color: var(--teal);
+      background: #f3fbfa;
+    }
+
+    .resource span:first-child {
+      font-weight: 800;
+    }
+
+    .resource span:last-child {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .footer {
+      padding: 34px 5vw;
+      background: #17212b;
+      color: white;
+    }
+
+    .footer a {
+      color: #bfe9e4;
+    }
+
+    @media (max-width: 920px) {
+      .hero,
+      .media-panel,
+      .grid.two,
+      .grid.three,
+      .timeline,
+      .concept,
+      .resource-list {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-bottom: 360px;
+        background:
+          linear-gradient(180deg, rgba(255,255,255,0.98), rgba(255,255,255,0.86)),
+          url("../幹細胞介紹資訊圖.png") center bottom / 78% auto no-repeat;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-head p {
+        margin-top: 10px;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .nav {
+        justify-content: flex-start;
+      }
+
+      .hero {
+        padding: 34px 6vw 280px;
+      }
+
+      h1 {
+        font-size: 38px;
+      }
+
+      th,
+      td {
+        padding: 10px;
+        font-size: 14px;
+      }
+    }
+
+    @media print {
+      .topbar,
+      .cta-row,
+      .video-shell {
+        display: none;
+      }
+
+      body,
+      .hero {
+        background: white;
+      }
+
+      section {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">台北市麗山高中生物科林獻升老師製作</div>
+    <nav class="nav" aria-label="頁面導覽">
+      <a href="#overview">課程核心</a>
+      <a href="#concepts">知識整理</a>
+      <a href="#lesson">教學流程</a>
+      <a href="#worksheet">學習任務</a>
+      <a href="#resources">素材連結</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="kicker">看 YT 學生物</div>
+      <h1>看YT學生物：幹細胞</h1>
+      <p>以「幹細胞可以被無限製造了？」這支影片為起點，整合幹細胞分化潛能、誘導性多功能幹細胞 iPSC、山中因子、糖尿病與角膜損傷治療案例、CRISPR 基因編輯、類器官、再生醫學倫理與媒體識讀。</p>
+      <div class="teacher-mark">台北市麗山高中生物科林獻升老師製作</div>
+      <div class="cta-row">
+        <a class="btn primary" href="https://youtu.be/xTFel1GBedk?si=kDcRspHmQbjf-aFI" target="_blank" rel="noopener">開啟 YouTube 影片</a>
+        <a class="btn" href="../看YT學生物_幹細胞學習單_1節（學生版）.pdf">學生版學習單</a>
+        <a class="btn" href="../看YT學生物_幹細胞學習單_1節（教師版）.pdf">教師版詳解</a>
+      </div>
+    </div>
+
+    <div class="video-shell">
+      <div class="video-wrap">
+        <video controls preload="metadata" poster="../幹細胞介紹資訊圖.png">
+          <source src="../0影片/重大突破！幹細胞可以被無限製造了？自體幹細胞逆轉第一型糖尿病世界首例！還有哪些疾病可以被治療？.mp4" type="video/mp4">
+          您的瀏覽器無法播放此影片，請使用下方 YouTube 連結開啟。
+        </video>
+      </div>
+      <div class="video-caption">
+        <span>主影片本機播放：幹細胞、iPSC、糖尿病與再生醫學</span>
+        <a href="https://youtu.be/xTFel1GBedk?si=kDcRspHmQbjf-aFI" target="_blank" rel="noopener">前往 YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="overview">
+      <div class="section-head">
+        <h2>課程核心</h2>
+        <p>本頁整合資料夾內的學習單、教師版詳解、教學簡報、補充 PDF、資訊圖、影片、音訊與既有網頁，形成一份可直接上課使用的幹細胞教學入口。</p>
+      </div>
+      <div class="grid three">
+        <article class="card metric">
+          <span class="tag">核心問題</span>
+          <h3>已分化的細胞，能不能「倒轉時鐘」？</h3>
+          <p>以 iPSC 技術連結細胞分化、基因表現調控與山中因子，讓學生理解細胞命運不是 DNA 不同，而是基因開關不同。</p>
+        </article>
+        <article class="card metric">
+          <span class="tag">醫療應用</span>
+          <h3>再生醫學如何走進臨床？</h3>
+          <p>以第一型糖尿病、角膜損傷失明、心肌梗塞等案例，討論幹細胞分化、移植位置、免疫排斥與組織修復。</p>
+        </article>
+        <article class="card metric">
+          <span class="tag">風險思辨</span>
+          <h3>奇蹟之前，先看見挑戰</h3>
+          <p>從致瘤性、異體移植排斥、CRISPR 編輯副作用、體外製造精卵與胚胎等議題，培養學生的媒體識讀與倫理判斷。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="concepts">
+      <div class="section-head">
+        <h2>知識整理</h2>
+        <p>由教師版教案、學生版學習單與補充資料整理出幹細胞單元的課堂架構。</p>
+      </div>
+
+      <div class="media-panel">
+        <img src="../幹細胞介紹資訊圖.png" alt="幹細胞介紹資訊圖">
+        <div class="grid">
+          <article class="card">
+            <h3>幹細胞像細胞界的種子</h3>
+            <p>幹細胞具有自我更新與分化能力。全能幹細胞能形成完整個體；胚胎幹細胞與 iPSC 具有多功能分化潛能；成體幹細胞通常只能分化成特定系列的細胞。</p>
+          </article>
+          <article class="card">
+            <h3>iPSC 的關鍵是重新設定基因表現</h3>
+            <p>山中因子 Oct4、Sox2、c-Myc、Klf4 屬於轉錄因子，可重啟幹細胞相關基因表現並抑制已分化細胞特徵，使皮膚或脂肪等體細胞回到多分化潛能狀態。</p>
+          </article>
+          <article class="card">
+            <h3>臨床希望與風險並存</h3>
+            <p>自體 iPSC 可降低免疫排斥，卻仍需面對培養過程突變、分化不完全、致瘤性與移植組織功能整合等挑戰。</p>
+          </article>
+        </div>
+      </div>
+
+      <h3>幹細胞類型比較</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>類型</th>
+            <th>分化潛力/特性</th>
+            <th>來源</th>
+            <th>倫理爭議</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>全能幹細胞</td>
+            <td>最高，可發育成完整個體</td>
+            <td>受精卵分裂後的早期胚胎細胞</td>
+            <td>極高，涉及潛在生命</td>
+          </tr>
+          <tr>
+            <td>胚胎幹細胞</td>
+            <td>可分化成全身多種組織，但無法形成完整個體</td>
+            <td>囊胚期內細胞團</td>
+            <td>高，取得過程涉及胚胎處置</td>
+          </tr>
+          <tr>
+            <td>成體幹細胞</td>
+            <td>分化潛力有限，通常限於特定細胞系列</td>
+            <td>骨髓、皮膚等成熟組織</td>
+            <td>低</td>
+          </tr>
+          <tr>
+            <td>誘導性多功能幹細胞 iPSC</td>
+            <td>分化潛力接近胚胎幹細胞</td>
+            <td>已分化體細胞經生物技術逆轉而來</td>
+            <td>較低，但衍生出生殖與設計胚胎等新議題</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="concept" aria-label="概念流程">
+        <div class="node">
+          <strong>分化</strong>
+          同一套 DNA 因不同基因表現模式形成不同細胞。
+        </div>
+        <div class="node">
+          <strong>重設</strong>
+          山中因子改寫細胞命運，使體細胞成為 iPSC。
+        </div>
+        <div class="node">
+          <strong>誘導</strong>
+          生長因子與培養條件推動 iPSC 分化成特定細胞。
+        </div>
+        <div class="node">
+          <strong>應用</strong>
+          糖尿病、角膜、心肌、類器官與藥物測試。
+        </div>
+      </div>
+    </section>
+
+    <section id="lesson">
+      <div class="section-head">
+        <h2>50 分鐘教學流程</h2>
+        <p>依教師版教案整理，適合一節課完成影片觀看、概念建構、討論與總結。</p>
+      </div>
+      <div class="timeline">
+        <article class="step">
+          <b>5 分鐘</b>
+          <strong>引起動機</strong>
+          <p>用「器官能否像零件一樣更換」與幹細胞廣告亂象，引導學生建立審慎態度。</p>
+        </article>
+        <article class="step">
+          <b>15 分鐘</b>
+          <strong>影片觀看</strong>
+          <p>提醒學生抓住全能、多功能、成體、iPSC、山中因子與臨床案例等關鍵字。</p>
+        </article>
+        <article class="step">
+          <b>20 分鐘</b>
+          <strong>分組建構</strong>
+          <p>完成幹細胞類型比較，並從基因表現調控解釋 iPSC 的「時光倒流」。</p>
+        </article>
+        <article class="step">
+          <b>10 分鐘</b>
+          <strong>分享總結</strong>
+          <p>回扣 iPSC 的革命性、免疫排斥與致瘤性，以及科技發展必須伴隨倫理治理。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="worksheet">
+      <div class="section-head">
+        <h2>學習任務與教師提示</h2>
+        <p>保留學生作答空間，並將教師參考答案收在可展開區塊中，方便投影、自學或課後複習。</p>
+      </div>
+      <div class="grid two">
+        <article class="card question">
+          <h3>任務一：解釋 iPSC 的時光倒流</h3>
+          <p>山中伸彌如何將已分化的皮膚細胞變回幹細胞？請從基因表現調控與轉錄因子說明。</p>
+          <div class="answer-space"></div>
+          <details>
+            <summary>教師提示</summary>
+            <div>所有體細胞具有同一套基因體，差異在於哪些基因被開啟或關閉。山中因子是轉錄因子，能重新啟動幹細胞相關基因並抑制已分化細胞特徵，使細胞命運被重新設定。</div>
+          </details>
+        </article>
+
+        <article class="card question">
+          <h3>任務二：胰島細胞為何不用放回胰臟？</h3>
+          <p>治療第一型糖尿病時，若胰島細胞被注射到腹部肌肉或肝門靜脈，為什麼仍能分泌胰島素調節血糖？</p>
+          <div class="answer-space"></div>
+          <details>
+            <summary>教師提示</summary>
+            <div>胰島細胞是內分泌細胞，關鍵是細胞能存活並把激素分泌到血液中。只要移植位置有充足氧氣、養分與微血管，胰島素即可進入循環作用於全身。</div>
+          </details>
+        </article>
+
+        <article class="card question">
+          <h3>任務三：免疫排斥與致瘤性</h3>
+          <p>為什麼異體移植會有排斥風險？iPSC 如何降低排斥？為什麼 iPSC 又可能有致瘤性？</p>
+          <div class="answer-space"></div>
+          <details>
+            <summary>教師提示</summary>
+            <div>異體細胞表面的 MHC 可能被免疫系統辨識為非我而遭攻擊。自體 iPSC 的 MHC 與患者相同，可大幅降低排斥；但若分化不完全或培養中累積突變，仍可能失控增殖形成腫瘤。</div>
+          </details>
+        </article>
+
+        <article class="card question">
+          <h3>任務四：CRISPR 與心律不整</h3>
+          <p>若幹細胞分化的心肌細胞有些會亂放電，如何用 CRISPR 找出並修正可能的問題？</p>
+          <div class="answer-space"></div>
+          <details>
+            <summary>教師提示</summary>
+            <div>可先找出導致異常電氣細胞或心律不整的關鍵基因，設計 gRNA 導引 Cas9 進行編輯，再篩選成功編輯的 iPSC 並誘導成心肌細胞，觀察是否降低心律不整風險。</div>
+          </details>
+        </article>
+      </div>
+
+      <details>
+        <summary>素養探究題組：生長因子與心肌細胞分化率</summary>
+        <div>
+          <p>研究團隊將相同來源與數量的 iPSC 加入不同生長因子組合，培養 14 天後檢測心肌細胞分化率：A 組無因子為 1%，B 組 X 為 5%，C 組 X+Y 為 30%，D 組 X+Y+Z 為 75%。</p>
+          <div class="bar-chart" aria-label="心肌細胞分化率長條圖">
+            <div class="bar"><span>A 無因子</span><div class="track"><div class="fill" style="width:1%"></div></div><span>1%</span></div>
+            <div class="bar"><span>B X</span><div class="track"><div class="fill" style="width:5%"></div></div><span>5%</span></div>
+            <div class="bar"><span>C X+Y</span><div class="track"><div class="fill" style="width:30%"></div></div><span>30%</span></div>
+            <div class="bar"><span>D X+Y+Z</span><div class="track"><div class="fill" style="width:75%"></div></div><span>75%</span></div>
+          </div>
+          <p><strong>判讀重點：</strong>A 組是負向對照，顯示自發分化背景值；Y 與 Z 可能具有促進作用；三因子組合呈現協同效應，但仍不能宣稱它是唯一最佳條件，還需要濃度、比例與其他因子測試。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>閱讀素養題組：iPSC 與類器官</summary>
+        <div>
+          <p>類器官是由幹細胞在體外經生長因子與 3D 培養環境誘導後，自我組裝而成的迷你器官結構。它不能完全取代真實器官或人體試驗，但能重現部分細胞種類與立體結構，可用於疾病機制研究、病毒感染模型與精準醫療藥物篩選。</p>
+        </div>
+      </details>
+    </section>
+
+    <section id="resources">
+      <div class="section-head">
+        <h2>資料夾素材連結</h2>
+        <p>下列連結對應到目前資料夾中的所有主要素材；網頁與素材放在同一資料夾結構中時可直接開啟。</p>
+      </div>
+      <div class="grid two">
+        <article class="card">
+          <h3>影片與音訊</h3>
+          <div class="resource-list">
+            <a class="resource" href="https://youtu.be/xTFel1GBedk?si=kDcRspHmQbjf-aFI" target="_blank" rel="noopener"><span>YouTube 主影片</span><span>YT</span></a>
+            <a class="resource" href="../0影片/重大突破！幹細胞可以被無限製造了？自體幹細胞逆轉第一型糖尿病世界首例！還有哪些疾病可以被治療？.mp4"><span>主影片本機檔</span><span>MP4</span></a>
+            <a class="resource" href="../3影音/重寫生命密碼：幹細胞與基因編輯.mp4"><span>重寫生命密碼</span><span>MP4</span></a>
+            <a class="resource" href="../3影音/細胞修復工具箱.mp4"><span>細胞修復工具箱</span><span>MP4</span></a>
+            <a class="resource" href="../3影音/iPSC細胞重設XCRISPR基因編輯：萬能幹細胞的再生醫學潛力、安全挑戰與台灣再生醫療法規爭議全解析.m4a"><span>iPSC 與 CRISPR 深度解析</span><span>M4A</span></a>
+          </div>
+          <audio controls src="../3影音/iPSC細胞重設XCRISPR基因編輯：萬能幹細胞的再生醫學潛力、安全挑戰與台灣再生醫療法規爭議全解析.m4a"></audio>
+        </article>
+
+        <article class="card">
+          <h3>學習單與既有網頁</h3>
+          <div class="resource-list">
+            <a class="resource" href="../看YT學生物_幹細胞學習單_1節（學生版）.pdf"><span>學生版學習單</span><span>PDF</span></a>
+            <a class="resource" href="../看YT學生物_幹細胞學習單_1節（教師版）.pdf"><span>教師版詳解</span><span>PDF</span></a>
+            <a class="resource" href="../看YT學生物_幹細胞學習單_1節（學生版）.docx"><span>學生版可編輯檔</span><span>DOCX</span></a>
+            <a class="resource" href="../看YT學生物_幹細胞學習單_1節（教師版）.docx"><span>教師版可編輯檔</span><span>DOCX</span></a>
+            <a class="resource" href="看YT學生物_幹細胞學習單_1節（學生版）_網頁.html"><span>原學生版網頁</span><span>HTML</span></a>
+            <a class="resource" href="看YT學生物_幹細胞學習單_1節（教師版）_網頁.html"><span>原教師版網頁</span><span>HTML</span></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>簡報</h3>
+          <div class="resource-list">
+            <a class="resource" href="../2簡報/解鎖生命藍圖：幹細胞的奇蹟與挑戰.pdf"><span>解鎖生命藍圖</span><span>PDF</span></a>
+            <a class="resource" href="../2簡報/解鎖生命藍圖：幹細胞的奇蹟與挑戰.pptx"><span>解鎖生命藍圖</span><span>PPTX</span></a>
+            <a class="resource" href="../2簡報/幹細胞教學簡報.pdf"><span>幹細胞教學簡報</span><span>PDF</span></a>
+            <a class="resource" href="../2簡報/Stem_Cells_Promise_and_Challenge筆記簡報.pdf"><span>Stem Cells Promise and Challenge</span><span>PDF</span></a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>補充資料與資訊圖</h3>
+          <div class="resource-list">
+            <a class="resource" href="../4補充/幹細胞詳細介紹與講解.pdf"><span>幹細胞詳細介紹與講解</span><span>PDF</span></a>
+            <a class="resource" href="../4補充/iPSC的技術應用與倫理道德問題.pdf"><span>iPSC 技術與倫理道德</span><span>PDF</span></a>
+            <a class="resource" href="../幹細胞介紹資訊圖.png"><span>幹細胞介紹資訊圖</span><span>PNG</span></a>
+            <a class="resource" href="看YT學生物_幹細胞學習單_1節（教師版）_網頁.pdf"><span>原教師版網頁 PDF</span><span>PDF</span></a>
+            <a class="resource" href="看YT學生物_幹細胞學習單_1節（學生版）_網頁.pdf"><span>原學生版網頁 PDF</span><span>PDF</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>延伸討論</h2>
+        <p>可作為課後作業、小組討論或下一節課的探究起點。</p>
+      </div>
+      <div class="grid three">
+        <article class="card">
+          <h3>媒體識讀</h3>
+          <p>若看到「幹細胞包治百病」的廣告，學生應該檢查哪些證據，才能判斷它是醫學突破還是商業話術？</p>
+        </article>
+        <article class="card">
+          <h3>倫理治理</h3>
+          <p>若 iPSC 可製造精卵或胚胎，哪些用途應被允許，哪些用途應被禁止？標準應由誰制定？</p>
+        </article>
+        <article class="card">
+          <h3>精準醫療</h3>
+          <p>病患版類器官可作為藥物測試替身，但它缺乏完整血管、免疫與神經系統，這會如何限制研究結論？</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>看YT學生物：幹細胞</strong><br>
+    台北市麗山高中生物科林獻升老師製作。素材整合自「114年教案/看YT學生物_幹細胞」資料夾，包含影片、學習單、教師版詳解、簡報、補充資料、資訊圖、音訊與既有網頁檔。
+  </footer>
+</body>
+</html>
